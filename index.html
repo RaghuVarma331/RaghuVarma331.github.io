@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Raghu Varma — Android Systems Engineering</title>
+<meta name="description" content="Independent Android systems engineering: AOSP, custom ROM & firmware, Android TV, enterprise mobility & MDM, framework & system services, Android security, banking app device trust, digital forensics and on-device AI. Engineering below the app layer, for companies that ship Android-based products.">
+<meta name="theme-color" content="#0B1220">
+<link rel="icon" href="/assets/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/assets/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<meta property="og:title" content="Raghu Varma — Android Systems Engineering">
+<meta property="og:description" content="Engineering below the app layer: AOSP, firmware, system services, security, banking device trust, forensics and on-device AI.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://venauratech.com/">
+<meta property="og:image" content="https://venauratech.com/assets/img/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#0B1220; --navy2:#0E1729; --card:#111B2E; --card2:#0f1828;
+  --line:#26385A; --line2:#1C2A44;
+  --blue:#2F7BFF; --sky:#28A7F6; --cyan:#22D3EE; --cyansoft:#7DD3FC;
+  --text:#E8EEF8; --muted:#A9B6CC; --muted2:#6B7A93;
+  --maxw:1180px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--navy); color:var(--text);
+  font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  line-height:1.6; -webkit-font-smoothing:antialiased;
+}
+a{color:var(--cyansoft); text-decoration:none}
+a:hover{color:var(--cyan)}
+h1,h2,h3{font-family:Montserrat,Inter,sans-serif; line-height:1.15; margin:0}
+.wrap{max-width:var(--maxw); margin:0 auto; padding:0 24px}
+.eyebrow{font-size:13px; font-weight:600; letter-spacing:.2em; color:var(--cyan); text-transform:uppercase; margin:0 0 14px}
+.sec{padding:84px 0; border-top:1px solid var(--line2)}
+.sec-alt{background:var(--navy2)}
+.sec h2{font-size:clamp(26px,3.3vw,38px); font-weight:800; color:#fff; margin-bottom:14px}
+.sec .lead{color:var(--muted); font-size:18px; max-width:760px; margin:0 0 42px}
+.grid{display:grid; gap:20px}
+@media(min-width:720px){.g2{grid-template-columns:repeat(2,1fr)} .g3{grid-template-columns:repeat(3,1fr)} .g4{grid-template-columns:repeat(4,1fr)}}
+.card{background:var(--card); border:1px solid var(--line); border-radius:16px; padding:26px}
+.card h3{font-size:19px; color:#fff; margin-bottom:8px}
+.card p{margin:0; color:var(--muted)}
+.btn{display:inline-flex; align-items:center; gap:8px; font-weight:600; font-size:15px; border-radius:10px; padding:13px 20px; border:1px solid transparent; cursor:pointer}
+.btn-pri{background:var(--blue); color:#fff}
+.btn-pri:hover{background:#2468e0; color:#fff}
+.btn-ghost{border-color:var(--line); color:var(--text); background:transparent}
+.btn-ghost:hover{border-color:var(--cyan); color:#fff}
+.icon{width:46px; height:46px; border-radius:12px; display:flex; align-items:center; justify-content:center; background:#152138; border:1px solid var(--line); margin-bottom:16px}
+.icon svg{width:24px; height:24px; stroke:var(--cyan); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+.tag{display:inline-block; font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; padding:5px 10px; border-radius:999px}
+.tag-proven{background:#15243c; color:var(--cyansoft); border:1px solid var(--line)}
+.tag-new{background:var(--cyan); color:var(--navy)}
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:16px}
+.chip{font-size:13px; color:var(--text); background:#0e1930; border:1px solid var(--line); border-radius:8px; padding:7px 11px}
+.note{font-size:14px; color:var(--muted); background:#0e1930; border:1px solid var(--line2); border-left:3px solid var(--cyan); border-radius:0 10px 10px 0; padding:14px 16px; margin-top:16px}
+
+/* nav */
+header{position:sticky; top:0; z-index:50; background:rgba(11,18,32,.86); backdrop-filter:blur(10px); border-bottom:1px solid var(--line2)}
+.nav{display:flex; align-items:center; gap:18px; height:66px}
+.brand{display:flex; align-items:center; gap:12px; font-weight:700; color:#fff}
+.brand img{height:30px; width:auto; display:block}
+.brand small{display:block; font-size:11px; font-weight:500; letter-spacing:.08em; color:var(--muted); text-transform:uppercase}
+.nav-links{display:none; gap:24px; margin-left:auto; font-size:15px; font-weight:500}
+.nav-links a{color:var(--muted)}
+.nav-links a:hover{color:#fff}
+.nav .btn{margin-left:auto; padding:10px 16px}
+@media(min-width:900px){.nav-links{display:flex} .nav .btn{margin-left:28px}}
+
+/* hero */
+.hero{padding:70px 0 80px}
+.hero-grid{display:grid; gap:40px; align-items:center}
+@media(min-width:900px){.hero-grid{grid-template-columns:1.05fr .95fr}}
+.hero h1{font-size:clamp(32px,5vw,52px); font-weight:800; color:#fff; margin-bottom:18px}
+.hero h1 .accent{color:var(--cyan)}
+.hero p.sub{font-size:19px; color:var(--muted); max-width:560px; margin:0 0 26px}
+.hero-chips{display:flex; flex-wrap:wrap; gap:10px; margin:0 0 30px}
+.hero-chips span{font-size:13px; font-weight:600; color:var(--cyansoft); background:#0e1930; border:1px solid var(--line); border-radius:999px; padding:7px 14px}
+.hero-cta{display:flex; flex-wrap:wrap; gap:12px}
+.hero-art{display:flex; justify-content:center}
+.hero-art svg{width:100%; max-width:520px; height:auto}
+
+/* comparison */
+.cmp{display:grid; gap:20px}
+@media(min-width:760px){.cmp{grid-template-columns:1fr 1fr}}
+.cmp .col{border-radius:16px; padding:26px; border:1px solid var(--line)}
+.cmp .a{background:var(--card2)}
+.cmp .b{background:#10233f; border-color:var(--blue)}
+.cmp h4{margin:0 0 18px; font-size:13px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted)}
+.cmp .b h4{color:var(--cyan)}
+.cmp dl{margin:0}
+.cmp dt{font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted2); margin-top:16px}
+.cmp dd{margin:4px 0 0; color:var(--text)}
+.cmp .b dd{font-weight:500}
+
+/* stack layers list */
+.layers{display:flex; flex-direction:column; gap:10px}
+.layer{display:flex; align-items:center; gap:16px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:14px 18px}
+.layer.core{border-color:var(--cyan); background:#10233f}
+.layer .lx{font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--muted2); min-width:132px}
+.layer.core .lx{color:var(--cyan)}
+.layer .ln{font-weight:600; color:#fff}
+.layer .ld{color:var(--muted); font-size:14px; margin-left:auto; text-align:right}
+.principles{display:grid; gap:18px; margin-top:34px}
+@media(min-width:760px){.principles{grid-template-columns:repeat(3,1fr)}}
+.principle .num{font-family:Montserrat; font-weight:800; font-size:26px; color:var(--cyan)}
+.principle h3{font-size:18px; color:#fff; margin:6px 0 6px}
+.principle p{color:var(--muted); margin:0; font-size:15px}
+
+/* capability cards */
+.cap h3{display:flex; align-items:center; justify-content:space-between; gap:10px}
+.cap .one{color:var(--muted); margin:6px 0 0}
+
+/* work cards */
+.work .meta{font-size:12px; font-weight:700; letter-spacing:.1em; text-transform:uppercase; color:var(--muted2)}
+.work h3{font-size:18px; margin:6px 0 14px}
+.work dl{margin:0}
+.work dt{font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--cyan); margin-top:12px}
+.work dd{margin:3px 0 0; color:var(--muted); font-size:14px}
+
+/* process */
+.steps{counter-reset:s; display:grid; gap:14px}
+@media(min-width:760px){.steps{grid-template-columns:repeat(2,1fr)}}
+.step{display:flex; gap:14px; background:var(--card); border:1px solid var(--line); border-radius:12px; padding:16px 18px}
+.step .sn{counter-increment:s; font-family:Montserrat; font-weight:800; color:var(--cyan); min-width:34px}
+.step .sn::before{content:counter(s,decimal-leading-zero)}
+.step b{color:#fff; font-weight:600; display:block}
+.step span{color:var(--muted); font-size:14px}
+
+/* contact */
+.contact-grid{display:grid; gap:34px}
+@media(min-width:860px){.contact-grid{grid-template-columns:1fr 1fr}}
+.cline{display:flex; align-items:center; gap:14px; padding:14px 0; border-bottom:1px solid var(--line2)}
+.cline .ic{width:42px; height:42px; border-radius:10px; background:#152138; border:1px solid var(--line); display:flex; align-items:center; justify-content:center; flex:none}
+.cline .ic svg{width:20px; height:20px; stroke:var(--cyan); fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round}
+.cline .k{font-size:12px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted2)}
+.cline .v{font-weight:600; color:#fff}
+.cline .v a{color:#fff}
+form label{display:block; font-size:13px; color:var(--muted); margin:14px 0 6px}
+form input,form textarea{width:100%; background:#0b1627; border:1px solid var(--line); border-radius:10px; color:var(--text); padding:12px 14px; font:inherit}
+form input:focus,form textarea:focus{outline:none; border-color:var(--cyan)}
+form .hp{position:absolute; left:-9999px}
+.formmsg{margin-top:14px; font-size:14px; display:none}
+.social{display:flex; flex-wrap:wrap; gap:10px; margin-top:22px}
+.social a{display:inline-flex; align-items:center; gap:8px; font-size:14px; color:var(--text); background:#0e1930; border:1px solid var(--line); border-radius:10px; padding:10px 14px}
+.social a:hover{border-color:var(--cyan)}
+.social svg{width:17px; height:17px; fill:currentColor}
+
+footer{border-top:1px solid var(--line2); padding:34px 0; color:var(--muted2); font-size:14px}
+.footrow{display:flex; flex-wrap:wrap; gap:14px; justify-content:space-between; align-items:center}
+.skip{position:absolute; left:-9999px}
+.skip:focus{left:16px; top:10px; z-index:100; background:var(--blue); color:#fff; padding:8px 14px; border-radius:8px}
+</style>
+</head>
+<body>
+<a href="#capabilities" class="skip">Skip to content</a>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Raghu Varma — Android Systems Engineering">
+      <img src="/assets/favicon.svg" alt="">
+      <span>Raghu Varma<small>Android Systems Engineering</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Primary">
+      <a href="#about">About</a>
+      <a href="#capabilities">Capabilities</a>
+      <a href="#work">Work</a>
+      <a href="#process">Process</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-pri" href="#contact">Request a consultation</a>
+  </div>
+</header>
+
+<main id="top">
+<!-- HERO -->
+<section class="hero wrap">
+  <div class="hero-grid">
+    <div>
+      <p class="eyebrow">Android Systems Engineering</p>
+      <h1>Engineering <span class="accent">beyond the app layer</span></h1>
+      <p class="sub">Custom Android operating systems, framework features, system services and firmware for companies that ship Android-based products — the engineering below the app layer, where most Android teams stop.</p>
+      <div class="hero-chips">
+        <span>AOSP</span><span>Firmware</span><span>Enterprise Mobility</span><span>Security</span><span>On-Device AI</span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-pri" href="#contact">Discuss a project</a>
+        <a class="btn btn-ghost" href="#capabilities">View capabilities</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <svg viewBox="0 0 560 430" role="img" aria-label="Layered Android stack: the app layer at the top, with the operating system, framework, system services and hardware beneath it.">
+        <defs><linearGradient id="stackGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f7bff" stop-opacity=".8"/><stop offset="1" stop-color="#22d3ee" stop-opacity=".45"/></linearGradient></defs>
+        <g stroke="#7dd3fc" stroke-opacity=".25" stroke-dasharray="4 6">
+          <line x1="20" y1="90" x2="20" y2="330"/><line x1="320" y1="90" x2="320" y2="330"/><line x1="170" y1="165" x2="170" y2="405"/>
+        </g>
+        <polygon points="20,330 170,255 320,330 170,405" fill="#0f1828" stroke="#3d4d6b" stroke-width="1.25"/>
+        <polygon points="20,290 170,215 320,290 170,365" fill="#0f1828" stroke="#3d4d6b" stroke-width="1.25"/>
+        <polygon points="20,250 170,175 320,250 170,325" fill="#13233d" stroke="#2a9bbf" stroke-width="1.25"/>
+        <polygon points="20,210 170,135 320,210 170,285" fill="#13233d" stroke="#2a9bbf" stroke-width="1.25"/>
+        <polygon points="20,170 170,95 320,170 170,245" fill="url(#stackGrad)" stroke="#22d3ee" stroke-width="2"/>
+        <polygon points="20,130 170,55 320,130 170,205" fill="url(#stackGrad)" stroke="#22d3ee" stroke-width="2"/>
+        <polygon points="20,90 170,15 320,90 170,165" fill="url(#stackGrad)" stroke="#22d3ee" stroke-width="2"/>
+        <g stroke="#eaf6ff" stroke-opacity=".75" stroke-width="1.5">
+          <line x1="102.5" y1="90" x2="143" y2="67.5"/><line x1="143" y1="67.5" x2="188" y2="52.5"/><line x1="188" y1="52.5" x2="224" y2="82.5"/><line x1="224" y1="82.5" x2="245" y2="109.5"/><line x1="224" y1="82.5" x2="182" y2="105"/><line x1="182" y1="105" x2="143" y2="117"/><line x1="143" y1="117" x2="102.5" y2="90"/><line x1="143" y1="67.5" x2="182" y2="105"/>
+        </g>
+        <g fill="#fff"><circle cx="102.5" cy="90" r="3.5"/><circle cx="143" cy="67.5" r="3.5"/><circle cx="188" cy="52.5" r="3.5"/><circle cx="224" cy="82.5" r="3.5"/><circle cx="182" cy="105" r="3.5"/><circle cx="143" cy="117" r="3.5"/><circle cx="245" cy="109.5" r="3.5"/></g>
+        <g stroke-width="1"><line x1="323" y1="90" x2="335" y2="90" stroke="#22d3ee"/><line x1="323" y1="130" x2="335" y2="130" stroke="#22d3ee"/><line x1="323" y1="170" x2="335" y2="170" stroke="#22d3ee"/><line x1="323" y1="210" x2="335" y2="210" stroke="#3d4d6b"/><line x1="323" y1="250" x2="335" y2="250" stroke="#3d4d6b"/><line x1="323" y1="290" x2="335" y2="290" stroke="#3d4d6b"/><line x1="323" y1="330" x2="335" y2="330" stroke="#3d4d6b"/></g>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT / POSITIONING -->
+<section class="sec sec-alt" id="about">
+  <div class="wrap">
+    <p class="eyebrow">About</p>
+    <h2>Same platform, a different layer</h2>
+    <p class="lead">An independent Android systems engineering and technology services initiative, led by Raghu Varma from India. Most Android work stops at the app. This work is the layer beneath — the OS image, the framework and the system services.</p>
+    <div class="cmp">
+      <div class="col a">
+        <h4>Conventional app development</h4>
+        <dl>
+          <dt>Where the code runs</dt><dd>Inside one app sandbox</dd>
+          <dt>Privileges</dt><dd>Normal app permissions</dd>
+          <dt>What is delivered</dt><dd>An APK or app bundle for a store</dd>
+          <dt>After launch</dt><dd>App updates</dd>
+        </dl>
+      </div>
+      <div class="col b">
+        <h4>Android systems engineering</h4>
+        <dl>
+          <dt>Where the code runs</dt><dd>In the OS image, framework and system services</dd>
+          <dt>Privileges</dt><dd>System, signature and privileged permissions</dd>
+          <dt>What is delivered</dt><dd>Firmware images, OTA packages, source patches</dd>
+          <dt>After launch</dt><dd>Security patches, version upgrades, rebases</dd>
+        </dl>
+      </div>
+    </div>
+    <div class="note">Typical reasons to engage: a feature needs system privileges, boot-time start or system-wide reach; a vendor board support package must become a shippable, updatable product; or AI or security logic must run inside the OS, on the device.</div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY / STACK -->
+<section class="sec" id="approach">
+  <div class="wrap">
+    <p class="eyebrow">Engineering philosophy</p>
+    <h2>Engineering across the Android stack</h2>
+    <p class="lead">Features belong where they work best — often inside the OS rather than in a workaround app.</p>
+    <div class="layers">
+      <div class="layer"><span class="lx">Applications</span><span class="ln">System &amp; privileged platform apps</span><span class="ld">Platform-signed</span></div>
+      <div class="layer core"><span class="lx">Core engineering</span><span class="ln">Android Framework</span><span class="ld">Java API framework &amp; hooks</span></div>
+      <div class="layer core"><span class="lx">Core engineering</span><span class="ln">System Services</span><span class="ld">system_server &amp; custom services</span></div>
+      <div class="layer"><span class="lx">Runtime &amp; native</span><span class="ln">ART, native daemons &amp; libraries</span><span class="ld"></span></div>
+      <div class="layer"><span class="lx">Integration</span><span class="ln">HAL</span><span class="ld">Hardware abstraction interfaces</span></div>
+      <div class="layer"><span class="lx">Vendor BSP</span><span class="ln">Linux Kernel &amp; Hardware / SoC</span><span class="ld">Vendor kernel, drivers &amp; board support</span></div>
+    </div>
+    <div class="principles">
+      <div class="principle"><div class="num">01</div><h3>Build it at the right layer</h3><p>Use the framework or a system service when an app cannot do it reliably.</p></div>
+      <div class="principle"><div class="num">02</div><h3>Change the platform carefully</h3><p>Keep platform patches small and documented so upgrades stay affordable.</p></div>
+      <div class="principle"><div class="num">03</div><h3>Prove it on real hardware</h3><p>Validate performance, power and stability on the target device.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- CAPABILITIES -->
+<section class="sec sec-alt" id="capabilities">
+  <div class="wrap">
+    <p class="eyebrow">Capabilities</p>
+    <h2>What I build</h2>
+    <p class="lead">Nine engineering verticals, from the OS image to on-device intelligence. Each is offered as a focused engagement, scoped to your hardware and product.</p>
+    <div class="grid g3">
+
+      <div class="card cap">
+        <div class="icon"><svg viewBox="0 0 24 24"><polygon points="12,3 21,7.5 12,12 3,7.5"/><polyline points="3,12 12,16.5 21,12"/><polyline points="3,16.5 12,21 21,16.5"/></svg></div>
+        <h3>AOSP &amp; Android OS engineering <span class="tag tag-proven">Project work</span></h3>
+        <p class="one">Custom Android operating systems built from source, for your hardware and your product.</p>
+        <div class="chips"><span class="chip">Custom OS builds</span><span class="chip">Framework changes</span><span class="chip">System apps</span><span class="chip">OTA &amp; images</span></div>
+      </div>
+
+      <div class="card cap">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="2"/><path d="M9 2v3M15 2v3M9 19v3M15 19v3M2 9h3M2 15h3M19 9h3M19 15h3"/></svg></div>
+        <h3>Custom ROM &amp; firmware <span class="tag tag-proven">Project work</span></h3>
+        <p class="one">Community-proven ROM engineering, applied to commercial firmware for specific devices.</p>
+        <div class="chips"><span class="chip">Firmware from source</span><span class="chip">Version porting</span><span class="chip">Bring-up &amp; flashing</span><span class="chip">Troubleshooting</span></div>
+      </div>
+
+      <div class="card cap">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <h3>Android TV &amp; embedded <span class="tag tag-proven">Project work</span></h3>
+        <p class="one">AOSP-based firmware for TV boxes and purpose-built Android hardware.</p>
+        <div class="chips"><span class="chip">TV OS (Android 11–15)</span><span class="chip">Custom launcher</span><span class="chip">System apps</span><span class="chip">Embedded devices</span></div>
+        <div class="note">Clean, auditable firmware with no hidden apps or unknown network endpoints. Google TV and Google services need a licence held by the device maker.</div>
+      </div>
+
+      <div class="card cap">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></div>
+        <h3>Enterprise mobility &amp; MDM <span class="tag tag-proven">Project work</span></h3>
+        <p class="one">Device control engineered into the OS, for fleets that must stay locked to their purpose.</p>
+        <div class="chips"><span class="chip">Enrol &amp; provision</span><span class="chip">Kiosk &amp; lock-task</span><span class="chip">Policy &amp; restrictions</span><span class="chip">Lock, unlock &amp; retire</span></div>
+        <div class="note">Need a control method that standard MDM tools can’t provide? It can be engineered into the OS for your hardware and fleet — scoped after an NDA.</div>
+      </div>
+
+      <div class="card cap">
+        <div class="icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="5" rx="1"/><rect x="3" y="10" width="18" height="5" rx="1"/><rect x="3" y="16" width="18" height="4" rx="1"/><path d="M7 6.5h.01M7 12.5h.01"/></svg></div>
+        <h3>Framework &amp; system services <span class="tag tag-proven">Core strength</span></h3>
+        <p class="one">Functionality that runs system-wide, starts at boot and cannot simply be uninstalled.</p>
+        <div class="chips"><span class="chip">Custom system services</span><span class="chip">Framework hooks</span><span class="chip">Privileged apps</span><span class="chip">Binder / AIDL</span></div>
+      </div>
+
+      <div class="card cap">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l7 3v5c0 5-3 7.5-7 9-4-1.5-7-4-7-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div>
+        <h3>Android security engineering <span class="tag tag-proven">Research-led</span></h3>
+        <p class="one">Defensive, authorised research into how malicious and privacy-invasive Android software behaves.</p>
+        <div class="chips"><span class="chip">Malware analysis</span><span class="chip">Spyware &amp; stalkerware</span><span class="chip">Permission abuse</span><span class="chip">Firmware hardening</span></div>
+        <div class="note">Responsible engineering: no covert monitoring tools, and no help accessing any device without its owner’s knowledge and consent.</div>
+      </div>
+
+      <div class="card cap">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 21V9l8-5 8 5v12"/><path d="M4 21h16M8 21v-7h8v7M9.5 9h5"/></svg></div>
+        <h3>Banking &amp; fintech app security <span class="tag tag-new">New service line</span></h3>
+        <p class="one">A device trust layer inside your Android app that checks the device before the app runs, then allows, warns or blocks by your policy.</p>
+        <div class="chips"><span class="chip">Root &amp; tamper detection</span><span class="chip">Bootloader / OEM unlock</span><span class="chip">Developer options &amp; debugging</span><span class="chip">Emulator &amp; hooking</span><span class="chip">Remote-access &amp; overlays</span><span class="chip">SIM &amp; device binding</span></div>
+        <div class="note">Targets the mobile-app checks in RBI’s 2026 Digital Payment Security Controls, and suits NPCI SIM binding for UPI apps. Delivered as an SDK; policy is yours, and compliance responsibility stays with the bank.</div>
+      </div>
+
+      <div class="card cap">
+        <div class="icon"><svg viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/><circle cx="11" cy="13" r="2.3"/><path d="M12.8 14.8L15 17"/></svg></div>
+        <h3>Digital forensics <span class="tag tag-new">New service line</span></h3>
+        <p class="one">A forensic toolkit for Android devices in lawful custody: extract, analyze and report, fully offline.</p>
+        <div class="chips"><span class="chip">Logical &amp; file-system acquisition</span><span class="chip">Deleted-data recovery</span><span class="chip">Timeline &amp; search</span><span class="chip">Hashing &amp; integrity</span><span class="chip">Examiner dashboard</span><span class="chip">Court-ready reports</span></div>
+        <div class="note">Lawful use only — device in custody, under a warrant, consent or valid authority. For law-enforcement cybercrime units, DFIR teams and authorized government investigators. No covert deployment, and no remote monitoring of anyone’s device.</div>
+      </div>
+
+      <div class="card cap">
+        <div class="icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.5 5.5l2 2M16.5 16.5l2 2M18.5 5.5l-2 2M7.5 16.5l-2 2"/></svg></div>
+        <h3>On-device AI <span class="tag tag-proven">Project work</span></h3>
+        <p class="one">AI built into your Android OS so it runs on the device: private, fast and offline.</p>
+        <div class="chips"><span class="chip">Model integration</span><span class="chip">OS-level AI services</span><span class="chip">Hardware acceleration</span><span class="chip">ONNX Runtime · NNAPI</span></div>
+        <div class="note">Private by design — no cloud round-trip, works offline. Accelerator support varies by SoC, driver and Android version (NNAPI is deprecated from Android 15; LiteRT NPU accelerators are the migration path where supported).</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SELECTED WORK -->
+<section class="sec" id="work">
+  <div class="wrap">
+    <p class="eyebrow">Selected work</p>
+    <h2>Selected engineering projects</h2>
+    <p class="lead">Anonymised summaries of scope. Client names and results need written permission; technical details, an NDA.</p>
+    <div class="grid g3 work">
+      <div class="card"><div class="meta">Client work · 01</div><h3>On-device AI integration</h3><dl><dt>Overview</dt><dd>AI built into a client’s Android OS, running fully on the device.</dd><dt>Scope</dt><dd>OS-level AI capability, delivered end to end.</dd><dt>Deliverables</dt><dd>Confidential — details available under NDA.</dd></dl></div>
+      <div class="card"><div class="meta">Client work · 02</div><h3>Android TV OS firmware</h3><dl><dt>Overview</dt><dd>AOSP-based Android 11 TV firmware for set-top boxes.</dd><dt>Scope</dt><dd>Launcher, settings and system-app changes; feature integration.</dd><dt>Deliverables</dt><dd>Firmware images, source, OTA packages &amp; documentation.</dd></dl></div>
+      <div class="card"><div class="meta">Community work · 03</div><h3>Custom AOSP / ROM engineering</h3><dl><dt>Overview</dt><dd>Custom AOSP-based builds for devices on Android 10 and above.</dd><dt>Scope</dt><dd>Device configuration, framework changes, build and debugging.</dd><dt>Deliverables</dt><dd>Public builds, source repositories, device trees.</dd></dl></div>
+      <div class="card"><div class="meta">Client work · 04</div><h3>Enterprise MDM</h3><dl><dt>Overview</dt><dd>Device management and system-level control for a device fleet.</dd><dt>Scope</dt><dd>Kiosk mode, policy enforcement, lock and unlock.</dd><dt>Deliverables</dt><dd>Firmware components, management agent, provisioning guide.</dd></dl></div>
+      <div class="card"><div class="meta">Client work · 05</div><h3>Android system services</h3><dl><dt>Overview</dt><dd>Custom system service inside system_server for a platform feature.</dd><dt>Scope</dt><dd>Custom system service and framework integration.</dd><dt>Deliverables</dt><dd>Patches, interface documentation, integration guide.</dd></dl></div>
+      <div class="card"><div class="meta">Client work · 06</div><h3>Android security research</h3><dl><dt>Overview</dt><dd>Defensive research into malicious or privacy-invasive Android software.</dd><dt>Scope</dt><dd>Behaviour analysis and risk assessment.</dd><dt>Deliverables</dt><dd>Write-up, indicators and detection notes.</dd></dl></div>
+    </div>
+  </div>
+</section>
+
+<!-- TECHNOLOGY -->
+<section class="sec sec-alt" id="tech">
+  <div class="wrap">
+    <p class="eyebrow">Technology</p>
+    <h2>Technology stack</h2>
+    <p class="lead">Established capabilities from delivered and project work, plus supporting technologies.</p>
+    <div class="grid g4">
+      <div class="card"><h3>Platform</h3><div class="chips"><span class="chip">AOSP</span><span class="chip">Android Framework</span><span class="chip">System Server</span><span class="chip">HAL</span></div></div>
+      <div class="card"><h3>Languages</h3><div class="chips"><span class="chip">Java</span><span class="chip">Kotlin</span><span class="chip">C / C++</span></div></div>
+      <div class="card"><h3>Build &amp; tooling</h3><div class="chips"><span class="chip">Android build system</span><span class="chip">Android SDK</span><span class="chip">Linux build hosts</span><span class="chip">Android NDK</span></div></div>
+      <div class="card"><h3>On-device AI &amp; devices</h3><div class="chips"><span class="chip">ONNX Runtime</span><span class="chip">NNAPI</span><span class="chip">Android TV</span><span class="chip">Embedded Android</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CLIENTS -->
+<section class="sec" id="clients">
+  <div class="wrap">
+    <p class="eyebrow">Who this is for</p>
+    <h2>Who this work is for</h2>
+    <p class="lead">Companies that need Android engineering below the app layer, without building a full in-house platform team.</p>
+    <div class="grid g3">
+      <div class="card"><h3>Device manufacturers</h3><p>Custom Android OS for new hardware.</p></div>
+      <div class="card"><h3>Android product companies</h3><p>Features an app alone cannot deliver.</p></div>
+      <div class="card"><h3>Android TV manufacturers</h3><p>Differentiated, maintainable TV firmware.</p></div>
+      <div class="card"><h3>MDM providers</h3><p>OEM-level control beyond public APIs.</p></div>
+      <div class="card"><h3>Cybersecurity firms</h3><p>Android analysis and research capacity.</p></div>
+      <div class="card"><h3>AI startups</h3><p>Models running inside the operating system.</p></div>
+      <div class="card"><h3>Embedded device makers</h3><p>Android for purpose-built devices.</p></div>
+      <div class="card"><h3>Banks &amp; fintech</h3><p>Device trust for banking, payment and UPI apps.</p></div>
+      <div class="card"><h3>Govt &amp; law enforcement</h3><p>Forensics, security and lawful device work.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="sec sec-alt" id="process">
+  <div class="wrap">
+    <p class="eyebrow">Process</p>
+    <h2>How engagements work</h2>
+    <p class="lead">A transparent, milestone-based engineering process from first conversation to long-term support.</p>
+    <div class="steps">
+      <div class="step"><span class="sn"></span><span><b>Requirement discovery</b>Goals, hardware, constraints</span></div>
+      <div class="step"><span class="sn"></span><span><b>Technical assessment</b>Source, BSP and feasibility review</span></div>
+      <div class="step"><span class="sn"></span><span><b>Architecture &amp; planning</b>Design, milestones, acceptance criteria</span></div>
+      <div class="step"><span class="sn"></span><span><b>Development &amp; integration</b>Work in your repositories</span></div>
+      <div class="step"><span class="sn"></span><span><b>Testing &amp; validation</b>On target hardware</span></div>
+      <div class="step"><span class="sn"></span><span><b>Delivery</b>Images, source, documentation</span></div>
+      <div class="step"><span class="sn"></span><span><b>Maintenance &amp; support</b>Patches, upgrades, fixes</span></div>
+    </div>
+    <div class="note">NDA first; your code stays in your repositories. Agreed acceptance criteria for every milestone, with regular builds and written progress reports.</div>
+  </div>
+</section>
+
+<!-- ENGAGEMENT + WHY -->
+<section class="sec" id="engagement">
+  <div class="wrap">
+    <p class="eyebrow">Working together</p>
+    <h2>Engagement models</h2>
+    <p class="lead">Flexible ways to work together, matched to how defined the work is.</p>
+    <div class="grid g4">
+      <div class="card"><h3>Fixed-price projects</h3><p>Clear scope and agreed acceptance criteria.</p></div>
+      <div class="card"><h3>Milestone-based</h3><p>Multi-phase builds, accepted and paid per stage.</p></div>
+      <div class="card"><h3>Dedicated capacity</h3><p>Reserved monthly time for your roadmap.</p></div>
+      <div class="card"><h3>Monthly retainers</h3><p>Maintenance, security patches and upgrades.</p></div>
+      <div class="card"><h3>White-label engineering</h3><p>Delivering under your own brand.</p></div>
+      <div class="card"><h3>Long-term R&amp;D</h3><p>New product lines, prototypes and research.</p></div>
+      <div class="card"><h3>Technical consulting</h3><p>Architecture reviews, feasibility and audits.</p></div>
+      <div class="card" style="border-color:var(--cyan);background:#10233f"><h3>Start here</h3><p>A fixed-fee technical assessment of your source, hardware and goals, ending in a written plan and an estimate.</p></div>
+    </div>
+    <div class="note" style="margin-top:28px">Built on 9 years of hands-on Android systems engineering — from community ROM development to commercial OS, firmware and AI work — delivered remotely for technology teams in the US, UK, Europe, Canada and Australia. You work directly with the engineer doing the work.</div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec sec-alt" id="contact">
+  <div class="wrap">
+    <p class="eyebrow">Let’s talk</p>
+    <h2>Request a technical consultation</h2>
+    <p class="lead">From Android applications to the operating system itself — engineering the whole Android stack. Tell me about your device, your product and what you need below the app layer.</p>
+    <div class="contact-grid">
+      <div>
+        <div class="cline"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></div><div><div class="k">Email</div><div class="v"><a href="mailto:raghuvarma330@gmail.com">raghuvarma330@gmail.com</a></div></div></div>
+        <div class="cline"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L20 13l-5-2V7"/><path d="M5 4a16 16 0 0 0 15 16"/></svg></div><div><div class="k">Phone / WhatsApp</div><div class="v"><a href="tel:+917995144778">+91-7995144778</a></div></div></div>
+        <div class="cline"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></div><div><div class="k">Website</div><div class="v">venauratech.com</div></div></div>
+        <div class="social">
+          <a href="https://github.com/RaghuVarma331" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.46-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.89 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.6 9.6 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>GitHub</a>
+          <a href="https://xdaforums.com/m/raghu-varma.8154034/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M3 4h18v16H3z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M7 8l10 8M17 8L7 16" stroke="currentColor" stroke-width="1.6" fill="none"/></svg>XDA Developers</a>
+          <a href="https://www.fiverr.com/users/raghuvarma330/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 9h9v11H4zM13 9a4 4 0 0 1 4-4M9 9V7a2 2 0 0 1 2-2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="17.5" cy="6.5" r="1.3"/></svg>Fiverr</a>
+        </div>
+      </div>
+      <div>
+        <form id="contactForm" data-static-form data-endpoint="" novalidate>
+          <input type="text" name="company_website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <label for="cf-name">Name</label>
+          <input id="cf-name" name="name" type="text" required>
+          <label for="cf-email">Email</label>
+          <input id="cf-email" name="email" type="email" required>
+          <label for="cf-org">Company (optional)</label>
+          <input id="cf-org" name="organisation" type="text">
+          <label for="cf-msg">What do you need below the app layer?</label>
+          <textarea id="cf-msg" name="message" rows="5" required></textarea>
+          <div style="margin-top:18px"><button type="submit" class="btn btn-pri">Send enquiry</button></div>
+          <p class="formmsg" id="formMsg"></p>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap footrow">
+    <div>© <span id="yr"></span> Raghu Varma · Independent Android Systems Engineer · India</div>
+    <div>Android is a trademark of Google LLC.</div>
+  </div>
+</footer>
+
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+(function(){
+  var f = document.getElementById('contactForm');
+  var msg = document.getElementById('formMsg');
+  function show(t, ok){ msg.style.display='block'; msg.style.color = ok ? '#7DD3FC' : '#ffb4b4'; msg.textContent = t; }
+  f.addEventListener('submit', function(e){
+    e.preventDefault();
+    if(f.company_website.value){ return; } // honeypot
+    var name=f.name.value.trim(), email=f.email.value.trim(), org=f.organisation.value.trim(), message=f.message.value.trim();
+    if(!name || !email || !message){ show('Please add your name, email and a short message.', false); return; }
+    var endpoint = f.getAttribute('data-endpoint');
+    if(endpoint){
+      show('Sending…', true);
+      fetch(endpoint,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
+        .then(function(r){ if(r.ok){ f.reset(); show('Thanks — your enquiry has been sent. I’ll reply by email.', true); } else { throw new Error(); } })
+        .catch(function(){ show('Could not send just now. Please email raghuvarma330@gmail.com directly.', false); });
+    } else {
+      var body = 'Name: '+name+'\nEmail: '+email+(org?('\nCompany: '+org):'')+'\n\n'+message;
+      window.location.href = 'mailto:raghuvarma330@gmail.com?subject='+encodeURIComponent('Project enquiry — '+name)+'&body='+encodeURIComponent(body);
+      show('Opening your email app with the enquiry ready to send…', true);
+    }
+  });
+})();
+</script>
+</body>
+</html>
