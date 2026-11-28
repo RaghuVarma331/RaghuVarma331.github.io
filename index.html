@@ -457,19 +457,14 @@ footer{border-top:1px solid var(--line2); padding:34px 0; color:var(--muted2); f
         </div>
       </div>
       <div>
-        <form id="contactForm" data-static-form data-endpoint="" novalidate>
-          <input type="text" name="company_website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <label for="cf-name">Name</label>
-          <input id="cf-name" name="name" type="text" required>
-          <label for="cf-email">Email</label>
-          <input id="cf-email" name="email" type="email" required>
-          <label for="cf-org">Company (optional)</label>
-          <input id="cf-org" name="organisation" type="text">
-          <label for="cf-msg">What do you need below the app layer?</label>
-          <textarea id="cf-msg" name="message" rows="5" required></textarea>
-          <div style="margin-top:18px"><button type="submit" class="btn btn-pri">Send enquiry</button></div>
-          <p class="formmsg" id="formMsg"></p>
-        </form>
+        <div class="card" style="border-color:var(--cyan);background:#10233f">
+          <h3 style="color:#fff;margin-bottom:10px">Prefer to reach out directly?</h3>
+          <p style="color:var(--muted);margin-bottom:20px">Tell me about your device, your product and what you need below the app layer. I reply personally, and your details stay confidential.</p>
+          <div style="display:flex;flex-wrap:wrap;gap:12px">
+            <a class="btn btn-pri" href="mailto:raghuvarma330@gmail.com?subject=Project%20enquiry">Email me</a>
+            <a class="btn btn-ghost" href="https://wa.me/917995144778" target="_blank" rel="noopener">WhatsApp</a>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -485,28 +480,6 @@ footer{border-top:1px solid var(--line2); padding:34px 0; color:var(--muted2); f
 
 <script>
 document.getElementById('yr').textContent = new Date().getFullYear();
-(function(){
-  var f = document.getElementById('contactForm');
-  var msg = document.getElementById('formMsg');
-  function show(t, ok){ msg.style.display='block'; msg.style.color = ok ? '#7DD3FC' : '#ffb4b4'; msg.textContent = t; }
-  f.addEventListener('submit', function(e){
-    e.preventDefault();
-    if(f.company_website.value){ return; } // honeypot
-    var name=f.name.value.trim(), email=f.email.value.trim(), org=f.organisation.value.trim(), message=f.message.value.trim();
-    if(!name || !email || !message){ show('Please add your name, email and a short message.', false); return; }
-    var endpoint = f.getAttribute('data-endpoint');
-    if(endpoint){
-      show('Sending…', true);
-      fetch(endpoint,{method:'POST',headers:{'Accept':'application/json'},body:new FormData(f)})
-        .then(function(r){ if(r.ok){ f.reset(); show('Thanks — your enquiry has been sent. I’ll reply by email.', true); } else { throw new Error(); } })
-        .catch(function(){ show('Could not send just now. Please email raghuvarma330@gmail.com directly.', false); });
-    } else {
-      var body = 'Name: '+name+'\nEmail: '+email+(org?('\nCompany: '+org):'')+'\n\n'+message;
-      window.location.href = 'mailto:raghuvarma330@gmail.com?subject='+encodeURIComponent('Project enquiry — '+name)+'&body='+encodeURIComponent(body);
-      show('Opening your email app with the enquiry ready to send…', true);
-    }
-  });
-})();
 </script>
 </body>
 </html>
